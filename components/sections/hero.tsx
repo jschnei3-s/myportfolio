@@ -3,9 +3,9 @@ import { projects } from "@/data/projects";
 
 const credentials = [
   {
-    label: "Incoming",
+    label: "Current role",
     value: "Management Consulting Associate, Finance Transformation",
-    detail: "PwC · January 2027",
+    detail: "PwC · New York",
   },
   {
     label: "Graduate",
@@ -73,9 +73,18 @@ export function Hero() {
                 href="https://www.linkedin.com/in/jonathanischneider/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-arrow ml-2"
+                className="link-arrow ml-2 mr-3"
               >
                 LinkedIn
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="https://jsphotography629.squarespace.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-arrow"
+              >
+                Photography
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>

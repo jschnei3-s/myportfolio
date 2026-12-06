@@ -30,6 +30,14 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+            <a
+              href="https://jsphotography629.squarespace.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Photography
+            </a>
           </nav>
           <a
             href="/resume.pdf"

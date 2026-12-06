@@ -18,7 +18,7 @@ const serif = Source_Serif_4({
 export const metadata: Metadata = {
   title: "Jonathan Schneider | Consulting, Finance & Applied Analytics",
   description:
-    "Jonathan Schneider: incoming Management Consulting Associate at PwC and Columbia M.S. Applied Analytics candidate. Selected work in finance, risk analytics and applied AI.",
+    "Jonathan Schneider: Management Consulting Associate at PwC and Columbia M.S. Applied Analytics candidate. Selected work in finance, risk analytics and applied AI.",
 };
 
 export default function RootLayout({

@@ -3,7 +3,7 @@ const roles = [
     org: "PwC",
     location: "New York & Tel Aviv",
     title: "Management Consulting Associate, Finance Transformation",
-    dates: "Incoming · Jan 2027",
+    dates: "Present",
     points: [],
   },
   {
