@@ -1,154 +1,113 @@
-"use client";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { projects } from "@/data/projects";
 
-import Link from "next/link";
-import { ArrowRight, FileText, Camera, BookOpen, Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
+const credentials = [
+  {
+    label: "Incoming",
+    value: "Management Consulting Associate, Finance Transformation",
+    detail: "PwC · January 2027",
+  },
+  {
+    label: "Graduate",
+    value: "M.S. Applied Analytics, Emerging Technologies & AI",
+    detail: "Columbia University · 2027",
+  },
+  {
+    label: "Undergraduate",
+    value: "B.S. Finance & Data Analytics, Honors",
+    detail: "Yeshiva University, Sy Syms · 3.96 GPA",
+  },
+];
 
-const skills = ["Builder", "Applied ML", "Finance"];
+const stats = [
+  {
+    value: "11",
+    label: "banks supported by a production risk & compliance chatbot I built at PwC",
+  },
+  {
+    value: "6",
+    label: "concurrent consulting engagements directed for startup executives",
+  },
+  {
+    value: "14",
+    label: "strategic partnerships and acquisition initiatives structured",
+  },
+  {
+    value: String(projects.length),
+    label: "analytics and AI systems built and deployed to production",
+  },
+];
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-border/50">
-      <motion.div
-        className="absolute inset-0 bg-grid bg-grid-mask pointer-events-none"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2 }}
-      />
-      <motion.div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(900px,100vw)] h-[480px] glow-orb pointer-events-none animate-float"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      />
-      <motion.div
-        className="absolute -top-24 right-0 w-72 h-72 rounded-full bg-primary/10 blur-3xl pointer-events-none"
-        animate={{ opacity: [0.4, 0.7, 0.4] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
+    <section className="border-b border-border">
+      <div className="container mx-auto px-4 pb-16 pt-16 md:px-6 md:pb-20 md:pt-24">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">New York · Management Consulting · Financial Services</p>
+            <h1 className="mt-6 font-serif text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+              Jonathan Schneider
+            </h1>
+            <p className="mt-8 max-w-2xl font-serif text-xl leading-relaxed text-muted-foreground md:text-2xl">
+              I work where financial services, analytics and AI meet: turning
+              complex data into clear decisions, and building the systems that put
+              those decisions to work.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+              >
+                View selected work
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-border px-6 py-3 text-sm font-semibold transition-colors hover:border-foreground"
+              >
+                Download résumé
+              </a>
+              <a
+                href="https://www.linkedin.com/in/jonathanischneider/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-arrow ml-2"
+              >
+                LinkedIn
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
 
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-b from-background/40 via-background to-background pointer-events-none"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      />
+          <aside className="lg:col-span-5 lg:border-l lg:border-border lg:pl-12">
+            <dl className="divide-y divide-border border-y border-border lg:border-t-0">
+              {credentials.map((item) => (
+                <div key={item.label} className="py-5 first:lg:pt-0">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                    {item.label}
+                  </dt>
+                  <dd className="mt-2 font-serif text-lg leading-snug">{item.value}</dd>
+                  <dd className="mt-1 text-sm text-muted-foreground">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
 
-      <div className="container relative mx-auto px-4 py-24 md:py-32 lg:py-36">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-5xl text-center"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary mb-8"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            Production systems · Finance · AI
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
-          >
-            <span className="text-gradient">Jonathan Schneider</span>
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-2"
-          >
-            {skills.map((skill, i) => (
-              <span key={skill} className="flex items-center gap-2">
-                <span className="rounded-full border border-border/80 bg-muted/50 px-4 py-1.5 text-sm font-medium text-foreground/90 backdrop-blur-sm">
-                  {skill}
-                </span>
-                {i < skills.length - 1 && (
-                  <span className="text-muted-foreground/50 hidden sm:inline">
-                    ·
-                  </span>
-                )}
-              </span>
-            ))}
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className="mt-8 text-lg text-muted-foreground sm:text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed"
-          >
-            Applying machine learning and analytics to power{" "}
-            <span className="text-foreground font-medium">real-world products</span>
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
-          >
-            <a
-              href="#projects"
-              className={cn(
-                "group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5",
-                "text-sm font-semibold text-primary-foreground shadow-glow",
-                "transition-all hover:brightness-110 hover:shadow-glow hover:-translate-y-0.5",
-                "focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background"
-              )}
-            >
-              View Projects
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <Link
-              href="/thinking"
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/60 px-6 py-3.5",
-                "text-sm font-semibold backdrop-blur-sm",
-                "transition-all hover:border-primary/40 hover:bg-primary/5 hover:-translate-y-0.5",
-                "focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-2"
-              )}
-            >
-              <BookOpen className="h-4 w-4 text-primary" />
-              How I Think
-            </Link>
-            <a
-              href="https://jsphotography629.squarespace.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/60 px-6 py-3.5",
-                "text-sm font-semibold backdrop-blur-sm",
-                "transition-all hover:border-primary/40 hover:bg-muted/50 hover:-translate-y-0.5"
-              )}
-            >
-              <Camera className="h-4 w-4 text-muted-foreground" />
-              Photography
-            </a>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/60 px-6 py-3.5",
-                "text-sm font-semibold backdrop-blur-sm",
-                "transition-all hover:border-primary/40 hover:bg-muted/50 hover:-translate-y-0.5"
-              )}
-            >
-              <FileText className="h-4 w-4 text-muted-foreground" />
-              Resume
-            </a>
-          </motion.div>
-        </motion.div>
+        <div className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border pt-10 md:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <p className="font-serif text-4xl font-semibold tracking-tight text-primary md:text-5xl">
+                {stat.value}
+              </p>
+              <p className="mt-3 max-w-[16rem] text-sm leading-relaxed text-muted-foreground">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

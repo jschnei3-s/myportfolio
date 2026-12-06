@@ -2,6 +2,20 @@ import { Project } from "@/types/project";
 
 export const projects: Project[] = [
   {
+    id: "market-news-dashboard",
+    title: "Market News & Earnings Intelligence",
+    description: "Daily ETL pipeline that pulls SEC EDGAR filings, stock prices, and news into PostgreSQL, scores headline sentiment, and surfaces it all in a dashboard covering 25 companies across 8 sectors.",
+    tags: ["Python", "PostgreSQL", "ETL", "NLP", "Finance", "GitHub Actions"],
+    links: {
+      live: "https://market-news-dashboard-two.vercel.app/",
+    },
+    featured: true,
+    image: "/images/market-news-dashboard.png",
+    category: "Finance & Capital Markets",
+    hasCaseStudy: true,
+    section: "intelligence-systems",
+  },
+  {
     id: "capital-markets-ai-lab",
     title: "Capital Markets AI Lab",
     description: "Upload financial data, run stress scenarios, analyze 10-K disclosures, and generate executive briefings—all in one workspace.",
@@ -27,19 +41,6 @@ export const projects: Project[] = [
     image: "/images/consulting-case-simulator.jpg",
     category: "Product & Engineering",
     hasCaseStudy: true,
-    section: "intelligence-systems",
-  },
-  {
-    id: "market-news-dashboard",
-    title: "Market News & Earnings Intelligence",
-    description: "Daily ETL pipeline that pulls SEC EDGAR filings, stock prices, and news into PostgreSQL, scores headline sentiment, and surfaces it all in a dashboard covering 25 companies across 8 sectors.",
-    tags: ["Python", "PostgreSQL", "ETL", "NLP", "Finance", "GitHub Actions"],
-    links: {
-      live: "https://market-news-dashboard-two.vercel.app/",
-    },
-    featured: true,
-    image: "/images/market-news-dashboard.png",
-    category: "Finance & Capital Markets",
     section: "intelligence-systems",
   },
   {

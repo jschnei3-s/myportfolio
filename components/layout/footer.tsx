@@ -1,85 +1,61 @@
 import Link from "next/link";
-import { Linkedin, Github, Mail, FileText, Camera, BookOpen } from "lucide-react";
-import { cn } from "@/lib/utils";
 
-interface FooterLinkProps {
-  href: string;
-  icon: React.ReactNode;
-  label: string;
-  external?: boolean;
-}
-
-function FooterLink({ href, icon, label, external = false }: FooterLinkProps) {
-  const LinkComponent = external ? "a" : Link;
-  const linkProps = external
-    ? { href, target: "_blank", rel: "noopener noreferrer" }
-    : { href };
-
-  return (
-    <LinkComponent
-      {...linkProps}
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-muted-foreground",
-        "transition-colors hover:bg-muted/80 hover:text-foreground"
-      )}
-      aria-label={label}
-    >
-      {icon}
-      <span className="hidden sm:inline">{label}</span>
-    </LinkComponent>
-  );
-}
+const links = [
+  { href: "https://www.linkedin.com/in/jonathanischneider/", label: "LinkedIn", external: true },
+  { href: "https://github.com/jschnei3-s", label: "GitHub", external: true },
+  { href: "/resume.pdf", label: "Résumé", external: true },
+  { href: "/thinking", label: "Perspective", external: false },
+  { href: "https://jsphotography629.squarespace.com/", label: "Photography", external: true },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/50 bg-muted/20">
-      <div className="container mx-auto px-4 py-14">
-        <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
-          <div className="text-center md:text-left">
-            <p className="text-sm font-semibold text-foreground">
-              Jonathan Schneider
+    <footer className="bg-background">
+      <div className="container mx-auto px-4 py-16 md:px-6 md:py-20">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="eyebrow">Contact</p>
+            <p className="mt-4 max-w-xl font-serif text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+              Open to conversations on finance transformation, risk and applied analytics.
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              © {new Date().getFullYear()} · ML · Finance · Product
-            </p>
-          </div>
-          <nav className="flex flex-wrap items-center justify-center gap-1">
-            <FooterLink
-              href="https://www.linkedin.com/in/jonathanischneider/"
-              icon={<Linkedin className="h-4 w-4" />}
-              label="LinkedIn"
-              external
-            />
-            <FooterLink
-              href="https://github.com/jschnei3-s"
-              icon={<Github className="h-4 w-4" />}
-              label="GitHub"
-              external
-            />
-            <FooterLink
+            <a
               href="mailto:yoniyschneider@gmail.com"
-              icon={<Mail className="h-4 w-4" />}
-              label="Email"
-              external
-            />
-            <FooterLink
-              href="/thinking"
-              icon={<BookOpen className="h-4 w-4" />}
-              label="Thinking"
-            />
-            <FooterLink
-              href="https://jsphotography629.squarespace.com/"
-              icon={<Camera className="h-4 w-4" />}
-              label="Photography"
-              external
-            />
-            <FooterLink
-              href="/resume.pdf"
-              icon={<FileText className="h-4 w-4" />}
-              label="Resume"
-              external
-            />
+              className="mt-6 inline-block text-lg font-medium text-primary underline-offset-4 hover:underline"
+            >
+              yoniyschneider@gmail.com
+            </a>
+          </div>
+          <nav className="md:col-span-4 md:col-start-9 md:self-end">
+            <ul className="border-t border-border">
+              {links.map((link) => (
+                <li key={link.label} className="border-b border-border">
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between py-3 text-sm font-medium transition-colors hover:text-primary"
+                    >
+                      {link.label}
+                      <span aria-hidden="true" className="text-muted-foreground">↗</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="flex items-center justify-between py-3 text-sm font-medium transition-colors hover:text-primary"
+                    >
+                      {link.label}
+                      <span aria-hidden="true" className="text-muted-foreground">→</span>
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
           </nav>
+        </div>
+        <div className="mt-16 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} Jonathan Schneider</p>
+          <p>New York, NY</p>
         </div>
       </div>
     </footer>

@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
 });
 
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-serif",
+});
+
 export const metadata: Metadata = {
-  title: "Jonathan Schneider | Portfolio",
-  description: "Portfolio showcasing production-deployed projects in finance, analytics, and product engineering",
+  title: "Jonathan Schneider | Consulting, Finance & Applied Analytics",
+  description:
+    "Jonathan Schneider: incoming Management Consulting Associate at PwC and Columbia M.S. Applied Analytics candidate. Selected work in finance, risk analytics and applied AI.",
 };
 
 export default function RootLayout({
@@ -21,12 +28,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${jakarta.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${serif.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange={false}
+          defaultTheme="light"
+          enableSystem={false}
+          disableTransitionOnChange
         >
           {children}
         </ThemeProvider>
@@ -34,4 +41,3 @@ export default function RootLayout({
     </html>
   );
 }
-

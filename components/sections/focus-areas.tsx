@@ -1,87 +1,50 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
-import {
-  TrendingUp,
-  BarChart3,
-  Layers,
-  Brain,
-} from "lucide-react";
-
-const focusAreas = [
+const principles = [
   {
-    title: "Finance & Capital Markets",
+    title: "Start from the decision",
     description:
-      "Deep expertise in fixed income, portfolio analytics, and capital markets",
-    icon: TrendingUp,
+      "Every engagement and build begins with the question a client or executive actually has to answer, not with the data that happens to be available.",
   },
   {
-    title: "Analytics & Modeling",
-    description: "Building data-driven solutions and predictive models",
-    icon: BarChart3,
+    title: "Structure before analysis",
+    description:
+      "Clear problem framing, process maps and control logic come first, so the analysis that follows is defensible and easy to communicate.",
   },
   {
-    title: "Product & Engineering",
-    description: "Full-stack development of production applications",
-    icon: Layers,
+    title: "Models that hold up",
+    description:
+      "Financial models, statistical methods and machine learning, applied with discipline, with assumptions stated and limitations surfaced.",
   },
   {
-    title: "Strategy & Systems Thinking",
-    description: "Holistic approach to problem-solving and system design",
-    icon: Brain,
+    title: "Ship what gets used",
+    description:
+      "Recommendations and tools are delivered in a form people adopt, from board-ready briefings to production applications.",
   },
 ];
 
 export function FocusAreas() {
   return (
-    <section className="relative overflow-hidden border-b border-border/50">
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-transparent pointer-events-none" />
-
-      <div className="container relative mx-auto px-4 py-20 md:py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-14 text-center"
-        >
-          <p className="section-label mb-4">Capabilities</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Focus Areas
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-            What ties my work together
+    <section className="border-b border-border bg-ink text-white">
+      <div className="container mx-auto px-4 py-20 md:px-6 md:py-24">
+        <div className="max-w-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+            How I work
           </p>
-        </motion.div>
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 md:gap-5">
-          {focusAreas.map((area, index) => {
-            const Icon = area.icon;
-            return (
-              <motion.div
-                key={area.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                className={cn(
-                  "group relative overflow-hidden rounded-2xl border border-border/60 bg-background/80 p-6",
-                  "transition-all duration-300 hover:border-primary/25 hover:shadow-card hover:-translate-y-0.5"
-                )}
-              >
-                <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-2.5 text-primary transition-colors group-hover:bg-primary/15">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="text-base font-semibold tracking-tight">
-                  {area.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  {area.description}
-                </p>
-              </motion.div>
-            );
-          })}
+          <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+            Rigor of a consultant, toolkit of an engineer
+          </h2>
+        </div>
+        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {principles.map((item, index) => (
+            <div key={item.title} className="border-t border-white/20 pt-6">
+              <p className="font-serif text-sm text-white/50">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-3 font-serif text-xl font-semibold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

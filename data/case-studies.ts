@@ -2,6 +2,79 @@ import { CaseStudy } from "@/types/case-study";
 
 export const caseStudies: CaseStudy[] = [
   {
+    projectId: "market-news-dashboard",
+    subtitle: "An end-to-end data pipeline that puts filings, prices and news coverage for 25 public companies in one place",
+    role: "Data Engineering · SEC EDGAR ingestion · Team project (Columbia)",
+    stack: ["Python", "requests", "PostgreSQL (Neon)", "Flask", "VADER", "GitHub Actions", "Vercel"],
+    timeline: "Fall 2026",
+    status: "Live, refreshed daily",
+    overview: "Market News & Earnings Intelligence is a group term project for Columbia's Data Engineering course. The brief was to design an ETL pipeline and data warehouse; we chose to build one around a question analysts ask every earnings season: how do a company's reported fundamentals, its share price and the tone of its news coverage move together?\n\nThe pipeline pulls quarterly financials from SEC EDGAR, daily prices from a market data API, and headlines from news APIs, lands everything in a single PostgreSQL warehouse, scores headline sentiment, and serves it through a dashboard covering 25 companies across 8 sectors. I owned the SEC EDGAR ingestion and set up the team's shared database.",
+    problem: "The information needed to understand a company's quarter lives in three disconnected places:\n\n• Fundamentals are buried in SEC filings, in XBRL facts with inconsistent tags and reporting periods across companies.\n\n• Prices sit in market data APIs with their own tickers, calendars and rate limits.\n\n• News coverage is unstructured text with no reliable link to the company it mentions.\n\nAnalysts typically stitch these together by hand in spreadsheets. The engineering challenge was to integrate all three into one consistent, queryable model that refreshes itself without manual work.",
+    goals: {
+      goals: [
+        "Ingest three heterogeneous sources directly from their APIs into one warehouse",
+        "Model the data so fundamentals, prices and news join cleanly on company and date",
+        "Refresh automatically on a schedule, with no notebook re-runs",
+        "Present the result in a dashboard a non-technical user can navigate in seconds"
+      ],
+      nonGoals: [
+        "Generating trading signals or investment recommendations",
+        "Real-time, intraday market data",
+        "Full-text analysis of entire filings (we focus on reported financial facts)"
+      ]
+    },
+    approach: [
+      {
+        title: "SEC EDGAR ingestion (my workstream)",
+        description: "I built the ingestion layer for company filings, pulling financial facts for each company from EDGAR's APIs and standardizing them into quarterly records (revenue, net income and EPS) that the dashboard uses for margins and year-over-year growth.\n\nThe main difficulty is consistency. Companies report the same concept under different tags and fiscal calendars, so facts have to be standardized before they can be compared across companies. The warehouse now holds 1,637 quarterly reports."
+      },
+      {
+        title: "A single warehouse, loaded straight from the APIs",
+        description: "Data flows from the APIs through Python's requests library directly into PostgreSQL, with no intermediate files. I set up the shared database on Neon so every teammate wrote to the same source of truth from day one.\n\nCompanies, daily prices, quarterly financials and news articles are separate tables keyed on ticker and date, which lets the dashboard compute returns, year-over-year growth and 30-day news tone with plain SQL."
+      },
+      {
+        title: "News coverage and sentiment",
+        description: "Headlines from NYT and NewsAPI are matched to companies and scored with VADER, a lexicon-based sentiment model. Each company's last 30 days of coverage rolls up into an average tone (positive, neutral or negative) shown alongside its price and earnings. The warehouse holds more than 61,000 articles."
+      },
+      {
+        title: "Automation and delivery",
+        description: "A scheduled GitHub Actions job re-runs ingestion daily, so prices, filings and news stay current without anyone opening a notebook. A Flask app on Vercel serves the dashboard: a market overview with sector performance and the biggest daily moves, a sortable company table, and a page for each company covering price history, financials and headlines."
+      }
+    ],
+    technicalDecisions: [
+      {
+        title: "PostgreSQL as the only database",
+        description: "The course offered MongoDB, Neo4j and Spark as well. Our data is relational and modest in size, so one well-modeled Postgres warehouse kept joins simple and avoided syncing between stores."
+      },
+      {
+        title: "Managed Postgres on Neon",
+        description: "A hosted, shared instance meant the team, the scheduled job and the dashboard all read and write the same database."
+      },
+      {
+        title: "VADER for sentiment",
+        description: "Fast, transparent and free to run on every headline in a scheduled job. We accepted lower nuance than a finance-tuned language model in exchange for speed and explainability."
+      },
+      {
+        title: "Flask on Vercel",
+        description: "A lightweight server-rendered app on top of SQL, so the dashboard stays thin and the logic lives in the warehouse."
+      }
+    ],
+    tradeoffs: "We kept the scope tight so the core pipeline would be reliable:\n\n• 25 companies rather than a full index, chosen to cover 8 sectors.\n\n• Headline-level sentiment rather than full article text.\n\n• A daily batch refresh rather than streaming.\n\nThese choices kept the pipeline simple enough to run unattended every day.",
+    results: [
+      "A live dashboard covering 25 companies across 8 sectors",
+      "1,637 quarterly reports from SEC EDGAR, 2,500 daily price records and more than 61,000 news articles in one warehouse",
+      "Automatic daily refresh through GitHub Actions, with no manual steps",
+      "Fundamentals, price moves and news tone visible side by side for every company"
+    ],
+    nextSteps: [
+      "Sharper entity matching, so headlines that only mention a company in passing are filtered out",
+      "A finance-tuned sentiment model to compare against the VADER baseline",
+      "Testing whether shifts in news tone lead or lag price moves around earnings",
+      "Data-quality checks and alerts when a source fails during the daily refresh"
+    ],
+    reflection: "Most of the work in this project was not the dashboard. It was making three messy sources agree on what a company, a quarter and a date mean. Owning the EDGAR layer taught me how much analytical credibility depends on data modeling decisions made long before anyone sees a chart."
+  },
+  {
     projectId: "consulting-case-simulator",
     subtitle: "Designing an AI-assisted system to practice structured thinking under ambiguity",
     role: "Product · Design · Engineering",

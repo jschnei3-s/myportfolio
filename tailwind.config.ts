@@ -26,9 +26,11 @@ const config: Config = {
           foreground: "hsl(var(--primary-foreground))",
         },
         ring: "hsl(var(--ring))",
+        ink: "hsl(var(--ink))",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       fontSize: {
         "4xl": ["2.25rem", { lineHeight: "2.5rem", letterSpacing: "-0.02em" }],
