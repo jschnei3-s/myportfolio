@@ -36,7 +36,7 @@ export function ProjectCard({
             src={project.image}
             alt={`${project.title} screenshot`}
             fill
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             onError={() => setImageError(true)}
           />
