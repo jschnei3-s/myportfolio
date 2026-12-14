@@ -25,8 +25,8 @@ const stats = [
     label: "banks supported by a production risk & compliance chatbot I built at PwC",
   },
   {
-    value: "6",
-    label: "concurrent consulting engagements directed for startup executives",
+    value: "12",
+    label: "startup consulting engagements directed",
   },
   {
     value: "14",

@@ -42,7 +42,7 @@ const roles = [
     title: "Director of Consulting",
     dates: "Aug 2025 – May 2026",
     points: [
-      "Directed 6 concurrent consulting engagements for startup executives, overseeing strategy, analytical rigor and client deliverables.",
+      "Directed 12 consulting engagements for startup executives, overseeing strategy, analytical rigor and client deliverables.",
     ],
   },
 ];
