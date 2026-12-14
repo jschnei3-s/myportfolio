@@ -82,6 +82,16 @@ export function ProjectCard({
               <ArrowRight className="h-4 w-4" />
             </button>
           )}
+          {project.links.deck && (
+            <a
+              href={project.links.deck}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-arrow text-muted-foreground"
+            >
+              Deck (PDF)
+            </a>
+          )}
           {project.links.github && (
             <a
               href={project.links.github}

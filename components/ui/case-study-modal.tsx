@@ -138,17 +138,30 @@ export function CaseStudyModal({ caseStudy, isOpen, onClose }: CaseStudyModalPro
                     </div>
                   ))}
                 </dl>
-                {project.links.live && (
-                  <a
-                    href={project.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-2 bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
-                  >
-                    View live product
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                )}
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {project.links.live && (
+                    <a
+                      href={project.links.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+                    >
+                      View live product
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                  {project.links.deck && (
+                    <a
+                      href={project.links.deck}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-foreground"
+                    >
+                      Presentation deck (PDF)
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
               </header>
 
               <div className="space-y-10 px-6 py-10 md:px-12 md:py-12">

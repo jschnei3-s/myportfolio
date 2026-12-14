@@ -34,7 +34,7 @@ const stats = [
   },
   {
     value: String(projects.length),
-    label: "analytics and AI systems built and deployed to production",
+    label: "analytics and AI projects built and published live",
   },
 ];
 

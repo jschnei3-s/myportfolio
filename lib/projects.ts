@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 
 export const PROJECT_SECTIONS: { id: ProjectSection; title: string }[] = [
   { id: "intelligence-systems", title: "Intelligence Systems" },
+  { id: "decision-analytics", title: "Decision Analytics & Data Storytelling" },
   { id: "quantitative-finance", title: "Quantitative Finance & Modeling" },
   { id: "applied-ai", title: "Applied AI Systems" },
 ];

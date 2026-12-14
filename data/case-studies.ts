@@ -2,6 +2,83 @@ import { CaseStudy } from "@/types/case-study";
 
 export const caseStudies: CaseStudy[] = [
   {
+    projectId: "nyc-mental-health-gaps",
+    subtitle: "Finding the NYC neighborhoods where mental health need is highest and care is hardest to reach, and making the case to fund a standing decision tool",
+    role: "Problem framing · Gap criteria · Group 4 (Columbia APAN 5800)",
+    stack: ["Tableau Public", "CDC PLACES", "NYS OMH program data", "Census ACS", "Resampling"],
+    timeline: "Fall 2026",
+    status: "Interactive briefing and executive presentation",
+    overview: "This group project for Columbia's Storytelling with Data and AI course was built for the NYC Department of Health and Mental Hygiene. It started from my memo, \"Mapping Unmet Mental Health Needs in NYC\", which the group chose as its brief.\n\nThe question was simple to state and hard to answer: across the city's 2,231 census tracts, where does high mental distress overlap with little nearby care? The result is an interactive Tableau briefing and an executive presentation. Both separate confirmed gaps from those that need verification, and both end with a concrete funding request.",
+    problem: "Mental health need in New York is unevenly spread, and the city's picture of it is dated:\n\n• About 46% of NYC adults with serious psychological distress reported an unmet need for treatment in 2023.\n\n• East Harlem's psychiatric hospitalization rate is six times that of SoHo–Greenwich Village.\n\n• RAND's 2022 study of service availability relies on 2019 data and covers 42 neighborhoods rather than individual tracts.\n\nHigher distress also does not reliably mean less care. The Bronx has the highest median distress (17.3%), yet only 4% of its high-distress tracts lack a clinic within a mile; in Queens it is 35%. Leadership needed a tract-level view to decide where to act.",
+    goals: {
+      goals: [
+        "Define a transparent, repeatable test for a potential service gap",
+        "Show how confident we are in each flagged tract, not just where it is",
+        "Surface barriers beyond distance, such as uninsurance and limited English",
+        "Give a non-technical executive a clear decision and a first step"
+      ],
+      nonGoals: [
+        "Measuring clinic capacity or wait times (not in public data)",
+        "Travel-time routing; distance is measured in a straight line",
+        "Recommending specific clinic sites"
+      ]
+    },
+    approach: [
+      {
+        title: "Defining a gap (my workstream)",
+        description: "I defined the criteria the whole analysis rests on. A tract is high need if its estimated rate of frequent mental distress is at least 17.5%, the top 20% of the city's tracts. It is low access if no state-listed adult outpatient clinic lies within one mile of the tract's center.\n\nOnly tracts that meet both tests are flagged, which keeps the definition simple enough for an executive to repeat and strict enough to act on."
+      },
+      {
+        title: "Building a clean clinic layer",
+        description: "The team started from 1,931 NYC program records in the NYS Office of Mental Health directory and kept outpatient programs listed as serving adults, including mixed-age programs. That left 222 programs at 211 clinic locations.\n\nEach street address was counted once, because a second program at the same building does not bring care any closer to residents."
+      },
+      {
+        title: "Testing whether the gaps are real",
+        description: "The CDC distress figures are model estimates with confidence intervals, so a tract just above the threshold could be noise. We redrew each tract's estimate 1,000 times from its 95% interval and called a gap stable if it stayed flagged in at least 80% of draws. 24 of the 37 gaps passed.\n\nTo check that the estimates reflect real outcomes, we compared them with psychiatric hospitalization rates across 42 NYC neighborhoods and found a correlation of 0.72."
+      },
+      {
+        title: "Looking beyond distance",
+        description: "Distance is not the only barrier. 43% of the 37 gap tracts also have high uninsurance, against only 8% with high limited-English rates. Among high-distress tracts that do have a clinic nearby, 58% have high uninsurance, compared with 11% of all other tracts. In those places, coverage outreach may matter as much as a new site."
+      },
+      {
+        title: "Designing for the decision-maker",
+        description: "The dashboard leads with a message headline and three numbers before any chart. Only gap tracts carry strong color: red for stable gaps, orange for uncertain ones, gray for everything else. Selecting a borough highlights its tracts on the map.\n\nA single distance toggle shows how sensitive the result is: gaps rise from 37 at one mile (about a 20-minute walk) to 171 at half a mile."
+      }
+    ],
+    technicalDecisions: [
+      {
+        title: "Top-20% distress threshold",
+        description: "A relative cut-off focuses attention on the city's highest-need tracts and stays meaningful when the CDC publishes new estimates."
+      },
+      {
+        title: "Stable vs. uncertain, not a single list",
+        description: "Showing uncertainty as two colors and two counts lets leadership start with the 24 defensible tracts and verify the other 13 before acting."
+      },
+      {
+        title: "One location per address",
+        description: "Counting buildings rather than program listings avoids overstating access where several programs share one site."
+      },
+      {
+        title: "Public data only",
+        description: "Every input is public, so the method can be rerun each year without new data agreements and audited by anyone."
+      }
+    ],
+    tradeoffs: "We chose a method the Department could reuse over one that was as precise as possible:\n\n• Straight-line distance from each tract's center, not travel time.\n\n• Clinic locations, not capacity or accepted insurance, because the state list does not include them.\n\n• Model-based CDC estimates, with the stable/uncertain split reflecting that uncertainty.\n\nEach limitation is stated in the briefing and maps directly to one of the proposed next investments.",
+    results: [
+      "37 potential service gaps, home to about 85,500 adults, out of 2,231 NYC census tracts",
+      "24 gaps stable across 1,000 resamples; 13 flagged for verification",
+      "17 of the 37 gaps in Queens, the largest share of any borough",
+      "A clear funding ask: clinic capacity data, an annual refresh and 10 analyst hours a week to keep the tool running"
+    ],
+    nextSteps: [
+      "Verify capacity at the 24 stable-gap tracts using Department caseload and Medicaid data",
+      "Pilot a targeted response in Queens: a new site or mobile team, plus insurance enrollment support where uninsurance is high",
+      "Replace straight-line distance with transit travel time",
+      "Refresh annually with new CDC estimates and report how many gap tracts have closed"
+    ],
+    reflection: "The most valuable design choice was showing uncertainty instead of hiding it. Separating the 24 gaps we could defend from the 13 we could not turned a map into a decision: leadership knows where to act first, and what to check before acting anywhere else."
+  },
+  {
     projectId: "market-news-dashboard",
     subtitle: "An end-to-end data pipeline that puts filings, prices and news coverage for 25 public companies in one place",
     role: "Data Engineering · SEC EDGAR ingestion · Team project (Columbia)",

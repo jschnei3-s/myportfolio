@@ -44,6 +44,21 @@ export const projects: Project[] = [
     section: "intelligence-systems",
   },
   {
+    id: "nyc-mental-health-gaps",
+    title: "NYC Mental Health Access Gaps",
+    description: "Tract-level analysis for the NYC Department of Health identifying 37 census tracts where high mental distress meets no adult outpatient clinic within a mile, 24 of which hold up across 1,000 resamples. Delivered as an interactive Tableau briefing with a clear funding ask.",
+    tags: ["Tableau", "Geospatial Analysis", "Public Health", "Uncertainty Analysis", "Data Storytelling"],
+    links: {
+      live: "/projects/nyc-mental-health-gaps.html",
+      deck: "/decks/nyc-mental-health-gaps.pdf",
+    },
+    featured: true,
+    image: "/images/nyc-mental-health-gaps.png",
+    category: "Public Sector & Health Analytics",
+    hasCaseStudy: true,
+    section: "decision-analytics",
+  },
+  {
     id: "fixed-income-portfolio",
     title: "Fixed Income Risk Engine",
     description: "A comprehensive analytics platform for fixed income portfolio management, risk analytics, and bond investment analysis.",

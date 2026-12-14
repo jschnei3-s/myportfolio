@@ -1,5 +1,6 @@
 export type ProjectSection =
   | "intelligence-systems"
+  | "decision-analytics"
   | "quantitative-finance"
   | "applied-ai";
 
