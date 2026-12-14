@@ -21,8 +21,8 @@ const credentials = [
 
 const stats = [
   {
-    value: "11",
-    label: "banks supported by a production risk & compliance chatbot I built at PwC",
+    value: "4",
+    label: "financial services clients supported through regulatory transformation at PwC",
   },
   {
     value: "12",

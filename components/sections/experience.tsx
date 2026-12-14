@@ -12,7 +12,7 @@ const roles = [
     title: "Financial Services Risk Consulting Intern",
     dates: "Jun – Aug 2025",
     points: [
-      "Built a production-deployed risk management chatbot in Python on PwC's proprietary data, helping 11 banks identify and resolve compliance risks through a full RCSA service.",
+      "Built a production-deployed risk management chatbot in Python on PwC's proprietary data, helping banking clients identify and resolve compliance risks through a full RCSA service.",
       "Led process mapping, data analysis and control evaluation for 4 financial services clients navigating regulatory transformation.",
     ],
   },
