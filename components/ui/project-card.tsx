@@ -89,7 +89,7 @@ export function ProjectCard({
               rel="noopener noreferrer"
               className="link-arrow text-muted-foreground"
             >
-              Deck (PDF)
+              Deck
             </a>
           )}
           {project.links.github && (
